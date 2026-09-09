@@ -41,6 +41,7 @@
 - [Питание, макетная плата и выводы компонентов](reference/wiring.md).
 - [Англо-русский словарь](reference/glossary.md).
 - [Памятка по программированию](reference/programming.md).
+- [VS Code: Arduino LSP, настройки и Makefile](reference/vscode.md).
 - [Проблемы при сборке и загрузке](reference/troubleshooting.md).
 - [Карта книги, источники и лицензия адаптации](reference/book-map.md).
 
@@ -50,18 +51,24 @@
 
 Для платы выберите **Arduino Uno**, пакет **Arduino AVR Boards**. Нужны библиотеки **Servo** (05, 12), **LiquidCrystal** (11), **CapacitiveSensor** (13). Установка описана в [уроке 00](lessons/00-setup.md).
 
-Если используете Arduino CLI, из корня проекта можно проверить один скетч:
+Для VS Code создайте рабочую область с Arduino Language Server:
 
 ```sh
-arduino-cli compile --fqbn arduino:avr:uno src/00_blink
+make vscode SKETCH=src/00_blink
+```
+
+Откройте созданный `.build/vscode/00_blink.code-workspace` и установите рекомендованный Generic LSP Client. Подробности — в [инструкции VS Code](reference/vscode.md).
+
+Из корня проекта можно проверить один скетч (на macOS Makefile находит Arduino CLI внутри Arduino IDE):
+
+```sh
+make compile SKETCH=src/00_blink
 ```
 
 Все скетчи, без загрузки на плату:
 
 ```sh
-for sketch in src/[0-9][0-9]_*/; do
-  arduino-cli compile --fqbn arduino:avr:uno "$sketch" || break
-done
+make compile-all
 ```
 
 Проверка компиляции не проверяет физические соединения. Результаты подготовки материалов записаны в [отчёте о проверке](reference/verification.md).

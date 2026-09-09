@@ -29,6 +29,8 @@ flowchart LR
 
 Шаги соответствуют [официальной инструкции загрузки](https://support.arduino.cc/hc/en-us/articles/4733418441116-Upload-a-sketch-in-Arduino-IDE); старые инструкции книги для Windows XP и OS X 10.5 не требуются.
 
+Для работы в VS Code есть отдельная [инструкция по Arduino LSP и Makefile](../reference/vscode.md): настройка создаётся командой `make vscode SKETCH=src/00_blink` из корня проекта.
+
 ## Разбор скетча
 
 Программа хранится в [отдельном `.ino`](../src/00_blink/00_blink.ino). `pinMode(LED_BUILTIN, OUTPUT)` делает вывод выходом. `digitalWrite` задаёт HIGH (высокий уровень) или LOW (низкий уровень). `delay` приостанавливает выполнение основного кода на указанное число миллисекунд. 1 000 ms = 1 s.
