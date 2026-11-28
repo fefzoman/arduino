@@ -15,7 +15,7 @@ find_tool() {
   elif [[ -x "$IDE_RESOURCES/$name" ]]; then
     found="$IDE_RESOURCES/$name"
   else
-    found="$(command -v "$name")" || fail "Не найден $name. См. reference/vscode.md"
+    found="$(command -v "$name")" || fail "Не найден $name. Установите Arduino CLI или задайте ARDUINO_CLI"
   fi
   [[ -x "$found" ]] || fail "Файл не исполняемый: $found"
   printf '%s\n' "$found"
@@ -58,7 +58,7 @@ compile_sketch() {
 }
 
 case "$ACTION" in
-  tools|vscode|lsp|compile|compile-all|boards|upload|libraries) ;;
+  tools|compile|compile-all|boards|upload|libraries) ;;
   *) fail "Неизвестная команда $ACTION. Список: make help" ;;
 esac
 
@@ -66,38 +66,18 @@ if [[ "$ACTION" = upload && -z "${PORT:-}" ]]; then
   fail 'Укажите PORT, например: make upload PORT=/dev/cu.usbmodem...'
 fi
 case "$ACTION" in
-  vscode|lsp|compile|upload) select_sketch "${2:-${SKETCH:-src/00_blink}}" ;;
+  compile|upload) select_sketch "${2:-${SKETCH:-src/00_blink}}" ;;
 esac
 
 ARDUINO_CLI="$(find_tool "${ARDUINO_CLI:-}" arduino-cli)"
-case "$ACTION" in
-  tools|vscode|lsp)
-    ARDUINO_LANGUAGE_SERVER="$(find_tool "${ARDUINO_LANGUAGE_SERVER:-}" arduino-language-server)"
-    CLANGD="$(find_tool "${CLANGD:-}" clangd)"
-    export ARDUINO_CLI ARDUINO_LANGUAGE_SERVER CLANGD FQBN
-    ;;
-esac
-
 if [[ "$ACTION" = tools ]]; then
-  printf 'Arduino CLI: %s\nArduino LSP: %s\nclangd: %s\nBoard: %s\n' \
-    "$ARDUINO_CLI" "$ARDUINO_LANGUAGE_SERVER" "$CLANGD" "$FQBN"
+  printf 'Arduino CLI: %s\nBoard: %s\n' "$ARDUINO_CLI" "$FQBN"
   "$ARDUINO_CLI" version
-  "$CLANGD" --version
   exit 0
 fi
 
 prepare_config
 case "$ACTION" in
-  vscode)
-    export ARDUINO_CLI_CONFIG="$CLI_CONFIG"
-    python3 "$ROOT/scripts/arduino_config.py" vscode "$ROOT" "$SKETCH_DIR"
-    ;;
-  lsp)
-    cd "$SKETCH_DIR"
-    # stdout belongs exclusively to the LSP JSON-RPC stream.
-    exec "$ARDUINO_LANGUAGE_SERVER" -cli "$ARDUINO_CLI" -clangd "$CLANGD" \
-      -cli-config "$CLI_CONFIG" -fqbn "$FQBN"
-    ;;
   compile) compile_sketch ;;
   compile-all)
     for candidate in "$ROOT"/src/[0-9][0-9]_*/; do

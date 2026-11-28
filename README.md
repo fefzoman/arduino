@@ -41,7 +41,6 @@
 - [Питание, макетная плата и выводы компонентов](reference/wiring.md).
 - [Англо-русский словарь](reference/glossary.md).
 - [Памятка по программированию](reference/programming.md).
-- [VS Code: Arduino LSP, настройки и Makefile](reference/vscode.md).
 - [Проблемы при сборке и загрузке](reference/troubleshooting.md).
 - [Карта книги, источники и лицензия адаптации](reference/book-map.md).
 
@@ -50,14 +49,6 @@
 Все программы находятся в `src/` **в корне этого проекта**, а не в системном каталоге `/src`. У каждого Arduino-скетча своя папка с тем же именем, что и `.ino`. Поэтому уроки открываются и компилируются независимо. Программа для компьютера находится в `src/processing/`.
 
 Для платы выберите **Arduino Uno**, пакет **Arduino AVR Boards**. Нужны библиотеки **Servo** (05, 12), **LiquidCrystal** (11), **CapacitiveSensor** (13). Установка описана в [уроке 00](lessons/00-setup.md).
-
-Для VS Code создайте рабочую область с Arduino Language Server:
-
-```sh
-make vscode SKETCH=src/00_blink
-```
-
-Откройте созданный `.build/vscode/00_blink.code-workspace` и установите рекомендованный Generic LSP Client. Подробности — в [инструкции VS Code](reference/vscode.md).
 
 Из корня проекта можно проверить один скетч (на macOS Makefile находит Arduino CLI внутри Arduino IDE):
 
